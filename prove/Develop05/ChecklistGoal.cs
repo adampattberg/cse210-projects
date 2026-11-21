@@ -36,7 +36,7 @@ public class ChecklistGoal : Goal
         return GetPoints();
     }
 
-    public override bool IsCompleted()
+    public override bool IsComplete()
     {
         return _amountCompleted >= _target;
     }

@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 
 public class GoalManager
 {
-    private List<GoalManager> _goals = new List<Goal>();
+    private List<Goal> _goals = new List<Goal>();
     private int _score = 0;
 
 // Runs main menu
@@ -26,7 +25,7 @@ public class GoalManager
             Console.WriteLine(" 4. Load Goals");
             Console.WriteLine(" 5. Record Event");
             Console.WriteLine(" 6. Quit");
-            Console.WriteLine("Select a choice from the menu");
+            choice = Prompt("Select a choice from the menu: ");
 
             Console.WriteLine();
 
@@ -92,7 +91,7 @@ public class GoalManager
         Console.WriteLine(" 1. Simple Goal");
         Console.WriteLine(" 2. Eternal Goal");
         Console.WriteLine(" 3. Checklist Goal");
-        string type = Prompt("Which type of goal would you like to create?");
+        string type = Prompt("Which type of goal would you like to create? ");
 
         if (type != "1" && type != "2" && type != "3")
         {
@@ -115,7 +114,7 @@ public class GoalManager
         else
         {
             int target = ReadInt("How many times does this goal need to be accomplished for a bonus? ");
-            int bonus = ReadInt("What is the bonus for accomplishing it that many times ");
+            int bonus = ReadInt("What is the bonus for accomplishing it that many times? ");
             _goals.Add(new ChecklistGoal(name, description, points, target, bonus));
         }
     }
@@ -143,7 +142,7 @@ public class GoalManager
 
         if (goal.IsComplete())
         {
-            Console.WriteLine{"That goal is already complete, so no points were earned."};
+            Console.WriteLine("That goal is already complete, so no points were earned.");
             return;
         }
 
@@ -156,7 +155,7 @@ public class GoalManager
 
     public void SaveGoals()
     {
-        string filename = Prompt("What is the filename for the goal file?");
+        string filename = Prompt("What is the filename for the goal file? ");
 
         using (StreamWriter outputFile = new StreamWriter(filename))
         {
@@ -173,7 +172,7 @@ public class GoalManager
 
     public void LoadGoals()
     {
-        string filename = Prompt("What is the filename for the goal file?");
+        string filename = Prompt("What is the filename for the goal file? ");
 
         if (!File.Exists(filename))
         {
